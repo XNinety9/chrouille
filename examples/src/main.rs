@@ -1,64 +1,64 @@
 chrouille::chrouille! {
-    externe cagette chrouille;
+    déhors cagette chrouille;
 
-    prindons std::collections::Dictionnaire comme Dico;
+    prindons std::collections::Dico;
 
     convinchon CléValeur {
         fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne);
-        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne>;
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<Ptête<&Kaîne>, Kaîne>;
     }
 
-    statique mutabe DICTIONNAIRE: PeutÉte<Dico<Kaîne, Kaîne>> = Rin;
+    statique mutabe DICTIONNAIRE: Ptête<Dico<Kaîne, Kaîne>> = Rin;
 
     machin Concrète;
 
     réalisachon CléValeur pour Concrète {
         fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne) {
-            soét dico = dinjereux {
-                DICTIONNAIRE.prinde_ou_insérer_aveuc(Défaut::défaut)
+            vlà dico = dinjereux {
+                DICTIONNAIRE.prinde_ou_mette_aveuc(Défaut::défaut)
             };
-            dico.insérer(clé, valeur);
+            dico.mette(clé, valeur);
         }
-        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne> {
-            si soét Quèque(dico) = dinjereux { DICTIONNAIRE.in_réf() } {
-                Bin(dico.lire(&clé))
-            } autermint {
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<Ptête<&Kaîne>, Kaîne> {
+            si vlà Quèque(dico) = dinjereux { DICTIONNAIRE.in_réf() } {
+                Bin(dico.prinde(&clé))
+            } autremint {
                 Arf("y a point d'dico".vers())
             }
         }
     }
 
-    public(cagette) fonchon peut_ête(i: u32) -> PeutÉte<Résultat<u32, Kaîne>> {
+    public(cagette) fonchon pétête(i: u32) -> Ptête<Résultat<u32, Kaîne>> {
         si i % 2 == 1 {
             si i == 42 {
                 Quèque(Arf(Kaîne::dépuis("mindiu")))
-            } autermint {
+            } autremint {
                 Quèque(Bin(33))
             }
-        } autermint {
+        } autremint {
             Rin
         }
     }
 
-    asynchrone fonchon exemple() {
+    pus_tard fonchon exemple() {
     }
 
-    asynchrone fonchon exemple2() {
+    pus_tard fonchon exemple2() {
         exemple().attind;
     }
 
     fonchon principale() {
-        soét mutabe x = 31;
+        vlà mutabe x = 31;
 
         slon x {
             42 => {
-                moutre!("ch'est fin bon")
+                fait_vir!("ch'est fin bon")
             }
-            _ => moutre!("wéé")
+            _ => fait_vir!("wéé")
         }
 
         pour i dins 0..10 {
-            soét val = tourne {
+            vlà val = tourne {
                 arrête i;
             };
 
@@ -66,21 +66,21 @@ chrouille::chrouille! {
                 x += 1;
             }
 
-            x = si soét Quèque(résultat) = peut_ête(i) {
+            x = si vlà Quèque(résultat) = pétête(i) {
                 résultat.déballer()
-            } autermint {
+            } autremint {
                 12
             };
         }
 
-        soét _ouais_ou_nan = ouais && !nan;
+        vlà _ouais_ou_nan = ben_ouais && !ben_nan;
 
         //secondaire();
     }
 
-    #[légal(code_inaccessible)]
+    #[laiche(code_inaccessible)]
     fonchon secondaire() {
         mindiu!("min Diu, ch'est cassé"); // pour l'vrai expérience ch'ti
-        oups!("arrête tin carnaval"); // in SFW contexts
+        ben_vlà!("arrête tin carnaval"); // in SFW contexts
     }
 }

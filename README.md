@@ -16,28 +16,28 @@ like you mix a welsh with a 33 of beer.
 
 ```rust
 chrouille::chrouille! {
-    prindons std::collections::Dictionnaire comme Dico;
+    prindons std::collections::Dico;
 
     convinchon CléValeur {
         fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne);
-        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne>;
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<Ptête<&Kaîne>, Kaîne>;
     }
 
-    statique mutabe DICTIONNAIRE: PeutÉte<Dico<Kaîne, Kaîne>> = Rin;
+    statique mutabe DICTIONNAIRE: Ptête<Dico<Kaîne, Kaîne>> = Rin;
 
     machin Concrète;
 
     réalisachon CléValeur pour Concrète {
         fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne) {
-            soét dico = dinjereux {
-                DICTIONNAIRE.prinde_ou_insérer_aveuc(Défaut::défaut)
+            vlà dico = dinjereux {
+                DICTIONNAIRE.prinde_ou_mette_aveuc(Défaut::défaut)
             };
-            dico.insérer(clé, valeur);
+            dico.mette(clé, valeur);
         }
-        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne> {
-            si soét Quèque(dico) = dinjereux { DICTIONNAIRE.in_réf() } {
-                Bin(dico.lire(&clé))
-            } autermint {
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<Ptête<&Kaîne>, Kaîne> {
+            si vlà Quèque(dico) = dinjereux { DICTIONNAIRE.in_réf() } {
+                Bin(dico.prinde(&clé))
+            } autremint {
                 Arf("y a point d'dico".vers())
             }
         }
@@ -48,10 +48,10 @@ chrouille::chrouille! {
 ### Whin it goes wrong
 
 ```rust
-#[légal(code_inaccessible)]
+#[laiche(code_inaccessible)]
 fonchon secondaire() {
     mindiu!("min Diu, ch'est cassé"); // for the true Ch'ti experience
-    oups!("arrête tin carnaval");    // in SFW contexts
+    ben_vlà!("arrête tin carnaval");    // in SFW contexts
 }
 ```
 
@@ -61,22 +61,25 @@ See the [examples](./examples/src/main.rs) for the whole syntax.
 
 | Rust | chrouille | Rust | chrouille |
 |---|---|---|---|
-| `fn` | fonchon | `Option` | PeutÉte |
-| `let` | soét | `Some` / `None` | Quèque / Rin |
-| `if` / `else` | si / autermint | `Result` | Résultat |
+| `fn` | fonchon | `Option` | Ptête |
+| `let` | vlà | `Some` / `None` | Quèque / Rin |
+| `if` / `else` | si / autremint | `Result` | Résultat |
 | `match` | slon | `Ok` / `Err` | Bin / Arf |
 | `for` … `in` | pour … dins | `String` | Kaîne |
-| `while` | tant (que) | `HashMap` | Dictionnaire |
+| `while` | tant (que) | `HashMap` | Dico |
 | `loop` / `break` | tourne / arrête | `Vec` | Tableau |
-| `return` | rinvoie | `println` | moutre |
-| `mut` | mutabe | `panic` | mindiu / oups |
+| `return` | rinvoie | `println` | fait_vir |
+| `mut` | mutabe | `panic` | mindiu / ben_vlà |
 | `const` / `static` | constint / statique | `new` | nouvieau |
 | `unsafe` | dinjereux | `from` / `into` | dépuis / vers |
-| `struct` | machin | `unwrap` / `expect` | déballer / suppose |
+| `struct` | machin | `unwrap` / `expect` | déballer / espère |
 | `enum` | énumérachon | `as_ref` | in_réf |
 | `trait` / `impl` | convinchon / réalisachon | `self` / `Self` | mi / Mi |
-| `use` | prindons | `true` / `false` | ouais / nan |
-| `super` | finbon | `async` / `await` | asynchrone / attind |
+| `use` | prindons | `true` / `false` | ben_ouais / ben_nan |
+| `super` | finbon | `async` / `await` | pus_tard / attind |
+| `extern` | déhors | `Error` | Biêtise |
+| `where` | où | `get` / `insert` | prinde / mette |
+| `allow` | laiche | `get_or_insert_with` | prinde_ou_mette_aveuc |
 
 Everything else is the same as in [rouille](https://github.com/bnjbvr/rouille).
 
