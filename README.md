@@ -1,4 +1,10 @@
-# chrouille
+<p align="center">
+  <img src="logo.jpeg" alt="Logo de chrouille" width="420">
+</p>
+
+<h1 align="center">chrouille</h1>
+
+<p align="center"><em>Ch'Rust, in ch'ti, biloute.</em></p>
 
 Aren't you _fin tired_ of writing Rust programs in English? Is even
 [rouille](https://github.com/bnjbvr/rouille) too posh for you? Do you miss the
