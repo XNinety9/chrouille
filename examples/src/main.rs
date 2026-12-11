@@ -1,64 +1,64 @@
-rouille::rouille! {
-    externe cagette rouille;
+chrouille::chrouille! {
+    externe cagette chrouille;
 
-    utilisons std::collections::Dictionnaire comme Dico;
+    prindons std::collections::Dictionnaire comme Dico;
 
-    convention CléValeur {
-        fonction écrire(&soi, clé: Chaîne, valeur: Chaîne);
-        fonction lire(&soi, clé: Chaîne) -> Résultat<PeutÊtre<&Chaîne>, Chaîne>;
+    convinchon CléValeur {
+        fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne);
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne>;
     }
 
-    statique mutable DICTIONNAIRE: PeutÊtre<Dico<Chaîne, Chaîne>> = Rien;
+    statique mutabe DICTIONNAIRE: PeutÉte<Dico<Kaîne, Kaîne>> = Rin;
 
-    structure Concrète;
+    machin Concrète;
 
-    réalisation CléValeur pour Concrète {
-        fonction écrire(&soi, clé: Chaîne, valeur: Chaîne) {
-            soit dico = dangereux {
-                DICTIONNAIRE.prendre_ou_insérer_avec(Défaut::défaut)
+    réalisachon CléValeur pour Concrète {
+        fonchon écrire(&mi, clé: Kaîne, valeur: Kaîne) {
+            soét dico = dinjereux {
+                DICTIONNAIRE.prinde_ou_insérer_aveuc(Défaut::défaut)
             };
             dico.insérer(clé, valeur);
         }
-        fonction lire(&soi, clé: Chaîne) -> Résultat<PeutÊtre<&Chaîne>, Chaîne> {
-            si soit Quelque(dico) = dangereux { DICTIONNAIRE.en_réf() } {
-                Bien(dico.lire(&clé))
-            } sinon {
-                Arf("fetchez le dico".vers())
+        fonchon lire(&mi, clé: Kaîne) -> Résultat<PeutÉte<&Kaîne>, Kaîne> {
+            si soét Quèque(dico) = dinjereux { DICTIONNAIRE.in_réf() } {
+                Bin(dico.lire(&clé))
+            } autermint {
+                Arf("y a point d'dico".vers())
             }
         }
     }
 
-    public(cagette) fonction peut_etre(i: u32) -> PeutÊtre<Résultat<u32, Chaîne>> {
+    public(cagette) fonchon peut_ête(i: u32) -> PeutÉte<Résultat<u32, Kaîne>> {
         si i % 2 == 1 {
             si i == 42 {
-                Quelque(Arf(Chaîne::depuis("merde")))
-            } sinon {
-                Quelque(Bien(33))
+                Quèque(Arf(Kaîne::dépuis("mindiu")))
+            } autermint {
+                Quèque(Bin(33))
             }
-        } sinon {
-            Rien
+        } autermint {
+            Rin
         }
     }
 
-    asynchrone fonction exemple() {
+    asynchrone fonchon exemple() {
     }
 
-    asynchrone fonction exemple2() {
-        exemple().attend;
+    asynchrone fonchon exemple2() {
+        exemple().attind;
     }
 
-    fonction principale() {
-        soit mutable x = 31;
+    fonchon principale() {
+        soét mutabe x = 31;
 
-        selon x {
+        slon x {
             42 => {
-                affiche!("omelette du fromage")
+                moutre!("ch'est fin bon")
             }
-            _ => affiche!("voila")
+            _ => moutre!("wéé")
         }
 
-        pour i de 0..10 {
-            soit val = boucle {
+        pour i dins 0..10 {
+            soét val = tourne {
                 arrête i;
             };
 
@@ -66,20 +66,21 @@ rouille::rouille! {
                 x += 1;
             }
 
-            x = si soit Quelque(resultat) = peut_etre(i) {
-                resultat.déballer()
-            } sinon {
+            x = si soét Quèque(résultat) = peut_ête(i) {
+                résultat.déballer()
+            } autermint {
                 12
             };
         }
+
+        soét _ouais_ou_nan = ouais && !nan;
 
         //secondaire();
     }
 
     #[légal(code_inaccessible)]
-    fonction secondaire() {
-        merde!("oh non"); // for the true French experience
-        calisse!("tabernacle"); // for friends speaking fr-ca
-        oups!("fetchez la vache"); // in SFW contexts
+    fonchon secondaire() {
+        mindiu!("min Diu, ch'est cassé"); // pour l'vrai expérience ch'ti
+        oups!("arrête tin carnaval"); // in SFW contexts
     }
 }
